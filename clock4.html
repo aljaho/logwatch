@@ -43,7 +43,7 @@ document.body.style.backgroundColor = pageBgColor;
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-// --- Haetaan asetukset indexist‰ ---
+// --- Haetaan asetukset indexist√§ ---
 const bgWood = localStorage.getItem("bgWood") === "true";
 const bgColor = localStorage.getItem("bgColor") || "#f4e3cb";
 const minuteColor = localStorage.getItem("minColor") || "#7e5f51";
@@ -183,6 +183,7 @@ function drawClock() {
     ];
 
     const now = new Date();
+
     let rawSeconds = now.getSeconds() + now.getMilliseconds() / 1000;
     let seconds = rawSeconds < 1 ? rawSeconds + 60 : rawSeconds;
     const secAngle = Math.log(seconds) / Math.log(61) * 2 * Math.PI + rotationOffset;
@@ -194,7 +195,7 @@ function drawClock() {
     drawHand(minShape, cx, cy, minAngle, minuteColor);
 
     let hoursRaw = (now.getHours() % 12) + rawMinutes / 60;
-    let hoursAdj = hoursRaw < 0.2 ? hoursRaw + 1 : hoursRaw;
+    let hoursAdj = hoursRaw < 0.2 ? hoursRaw + 12 : hoursRaw;
     const hourAngle = Math.log(hoursAdj*5) / Math.log(61) * 2 * Math.PI + rotationOffset;
     drawHand(hourShape, cx, cy, hourAngle, hourColor);
 
